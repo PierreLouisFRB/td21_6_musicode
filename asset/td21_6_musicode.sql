@@ -1,14 +1,14 @@
 CREATE DATABASE IF NOT EXISTS musicode;
 USE musicode;
 
-CREATE TABLE Utilisateur(
+CREATE TABLE utilisateur(
     id_user int AUTO_INCREMENT primary key, 
 	email varchar(100) not null unique,
 	pseudo varchar(100) not null,
 	mdp varchar(100) not null
 );
 
-CREATE TABLE Musique(
+CREATE TABLE musique(
 	id_mu int AUTO_INCREMENT primary key,
 	titre varchar(100),
 	auteur varchar(100),
@@ -16,7 +16,7 @@ CREATE TABLE Musique(
 	album varchar(100)
 );
 
-CREATE TABLE Collection(
+CREATE TABLE collection(
 	id_col int AUTO_INCREMENT primary key,
 	note int default 0 check(note between 0 AND 5),
 	id_mu int,
@@ -25,10 +25,10 @@ CREATE TABLE Collection(
 	foreign key (id_user) references utilisateur(id_user)
 );
 
-INSERT INTO Utilisateur (email, pseudo, mdp)
+INSERT INTO utilisateur (email, pseudo, mdp)
 VALUES ('guillaume.marcel@univ-lemans.fr', 'MGui', '123456');
 
-INSERT INTO Musique (titre, auteur, duree, album)
+INSERT INTO musique (titre, auteur, duree, album)
 VALUES
 ('Blinding Lights', 'The Weeknd', '00:03:20', 'After Hours'),
 ('Shape of You', 'Ed Sheeran', '00:03:53', 'Divide'),
@@ -41,7 +41,7 @@ VALUES
 ('Smells Like Teen Spirit', 'Nirvana', '00:05:01', 'Nevermind'),
 ('Dernière danse', 'Indila', '00:03:32', 'Mini World');
 
-INSERT INTO Collection (note, id_mu, id_user)
+INSERT INTO collection (note, id_mu, id_user)
 VALUES
 (5, 1, 1),
 (4, 2, 1);
