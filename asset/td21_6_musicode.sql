@@ -5,28 +5,30 @@ CREATE TABLE utilisateur(
     id_user int AUTO_INCREMENT primary key, 
 	email varchar(100) not null unique,
 	pseudo varchar(100) not null,
-	mdp varchar(100) not null
+	mdp varchar(255) not null
 );
 
 CREATE TABLE musique(
 	id_mu int AUTO_INCREMENT primary key,
-	titre varchar(100),
-	auteur varchar(100),
-	duree TIME,
+	titre varchar(100) not null,
+	auteur varchar(100) not null,
+	duree TIME not null,
 	album varchar(100)
 );
 
 CREATE TABLE collection(
 	id_col int AUTO_INCREMENT primary key,
 	note int default 0 check(note between 0 AND 5),
-	id_mu int,
-	id_user int,
+	id_mu int not null,
+	id_user int not null,
+	unique (id_user, id_mu),
 	foreign key (id_mu) references musique(id_mu),
 	foreign key (id_user) references utilisateur(id_user)
 );
 
+-- Mot de passe de démo : 123456 
 INSERT INTO utilisateur (email, pseudo, mdp)
-VALUES ('guillaume.marcel@univ-lemans.fr', 'MGui', '123456');
+VALUES ('guillaume.marcel@univ-lemans.fr', 'MGui', '$2y$10$BMn/m8bgshGTm9Qb.NMN4exL2PRR9w5w6jYdJb.pnk3jFuFxjOgN6');
 
 INSERT INTO musique (titre, auteur, duree, album)
 VALUES
