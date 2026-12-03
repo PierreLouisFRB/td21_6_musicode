@@ -24,5 +24,6 @@ switch ($parties[0]) {
 
     default:
         http_response_code(404);
-        echo 'Page introuvable';
+        require 'views/404.php';        
+        
 }
