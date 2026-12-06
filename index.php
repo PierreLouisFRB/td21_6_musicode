@@ -2,7 +2,6 @@
 
 require 'vendor/autoload.php';
 
-
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
 
@@ -12,16 +11,25 @@ session_start();
 
 require 'models/bdd.php';
 require 'models/utilisateur.php';
+require 'models/musique.php';
+require 'models/collection.php';
 
 $page = $_GET['page'] ?? '';
 $parties = explode('/', trim($page, '/'));
 
 switch ($parties[0]) {
     case '':
-        $nb = get_bdd()->query('SELECT COUNT(*) FROM musique')->fetchColumn();
-        echo 'Musicode : connexion à la base OK (' . $nb . ' musiques).';
+        header('Location: ' . BASE_URL . '/musics');
+        exit;
+
+    case 'musics':
+        require 'controllers/musics.php';
         break;
-        
+
+    case 'library':
+        require 'controllers/library.php';
+        break;
+
     case 'register':
         require 'controllers/register.php';
         break;
@@ -40,6 +48,5 @@ switch ($parties[0]) {
 
     default:
         http_response_code(404);
-        require 'views/404.php';        
-        
+        require 'views/404.php';
 }
